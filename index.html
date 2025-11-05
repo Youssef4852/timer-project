@@ -1,1 +1,201 @@
-<!doctypehtml><html lang=en><meta charset=UTF-8><meta content="width=device-width,initial-scale=1"name=viewport><link href=https://fonts.googleapis.com rel=preconnect><link href=https://fonts.gstatic.com rel=preconnect crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap"rel=stylesheet><style>body,header,header ul{display:flex}.timer-app .btns button,.timer-app .time,header a{font-weight:700;color:#fff}body{background-color:#111;font-family:Cairo,sans-serif;justify-content:center;padding-top:100px}header{position:fixed;align-items:center;justify-content:space-between;width:100%;top:0;left:0;padding:10px 20px;background-color:#1b1b1b;box-shadow:0 5px 20px #1a1a1a}header a{text-decoration:none;font-size:30px}header ul{list-style:none;color:#fff;padding-right:40px;gap:20px}header ul li{cursor:pointer}header ul li.active{color:#0075ff;font-weight:700}.timer-app{width:470px}.timer-app .time{font-size:100px}.timer-app .btns{display:flex;justify-content:space-between}.timer-app .btns button{width:145px;padding:10px;border:none;border-radius:5px;cursor:pointer;transition:.3s}.timer-app .btns button.start{background-color:#0075ff}.timer-app .btns button.start:hover{background-color:#0064d6}.timer-app .btns button.start:active{background-color:#85baf7}.timer-app .btns button.stop{background-color:#ff0015}.timer-app .btns button.stop:hover{background-color:#d10011}.timer-app .btns button.stop:active{background-color:#fd9aa2}.timer-app .btns button.reset{background-color:#fe0;color:#111}.timer-app .btns button.reset:hover{background-color:#dacb00}.timer-app .btns button.reset:active{background-color:#fdf79a}</style><script>window.onload = function(){let lis=document.querySelectorAll("header ul li");lis.forEach(t=>{t.addEventListener("click",()=>{lis.forEach(t=>t.classList.remove("active")),t.classList.add("active")})});let start=document.querySelector(".start"),stop=document.querySelector(".stop"),reset=document.querySelector(".reset"),hour=document.querySelector(".hour"),minutes=document.querySelector(".minutes"),seconds=document.querySelector(".seconds"),timerInterval;start.onclick=()=>{timerInterval||(timerInterval=setInterval(()=>{let t=Number(hour.textContent),e=Number(minutes.textContent),r=Number(seconds.textContent);r>=59&&(r=0,e++),e>=59&&(e=0,t++),hour.textContent=String(t).padStart(2,"0"),minutes.textContent=String(e).padStart(2,"0"),seconds.textContent=String(r+1).padStart(2,"0")},1e3))},stop.onclick=()=>{clearInterval(timerInterval),timerInterval=null},reset.onclick=()=>{clearInterval(timerInterval),hour.textContent="00",minutes.textContent="00",seconds.textContent="00",timerInterval=null};}</script><title>Document</title><header><a href=#>Youssef</a><ul><li class=active>Timeer<li>Hour<li>Minutes<li>Seconds</ul></header><div class=timer-app><div class=time><span class=hour>00</span> : <span class=minutes>00</span> : <span class=seconds>00</span></div><div class=btns><button class=start>Start</button> <button class=stop>Stop</button> <button class=reset>Reset</button></div></div> 
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="UTF-8" /><meta
+    content="width=device-width,initial-scale=1"
+    name="viewport"
+  /><link href=https://fonts.googleapis.com rel=preconnect><link
+  href=https://fonts.gstatic.com rel=preconnect crossorigin><link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap"
+    rel="stylesheet"
+  /><style>
+    body,
+    header,
+    header ul {
+      display: flex;
+    }
+    .timer-app .btns button,
+    .timer-app .time,
+    header a {
+      font-weight: 700;
+      color: #fff;
+    }
+    body {
+      background-color: #111;
+      font-family: Cairo, sans-serif;
+      justify-content: center;
+      padding-top: 100px;
+    }
+    header {
+      position: fixed;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 10px 20px;
+      background-color: #1b1b1b;
+      box-shadow: 0 5px 20px #1a1a1a;
+    }
+    header a {
+      text-decoration: none;
+      font-size: 30px;
+    }
+    header ul {
+      list-style: none;
+      color: #fff;
+      padding-right: 40px;
+      gap: 20px;
+    }
+    header ul li {
+      cursor: pointer;
+    }
+    header ul li.active {
+      color: #0075ff;
+      font-weight: 700;
+    }
+    .timer-app {
+      width: 470px;
+    }
+    .timer-app h1 {
+      color: #fff;
+      text-align: center;
+    }
+    .timer-app h1 span {
+      color: #0075ff;
+    }
+    .timer-app .time {
+      font-size: 75px;
+      justify-content: space-between;
+      width: 100%;
+      display: flex;
+    }
+    .timer-app .btns {
+      display: flex;
+      justify-content: space-between;
+    }
+    .timer-app .btns button {
+      width: 145px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .timer-app .btns button.start {
+      background-color: #0075ff;
+    }
+    .timer-app .btns button.start:hover {
+      background-color: #0064d6;
+    }
+    .timer-app .btns button.start:active {
+      background-color: #85baf7;
+    }
+    .timer-app .btns button.stop {
+      background-color: #ff0015;
+    }
+    .timer-app .btns button.stop:hover {
+      background-color: #d10011;
+    }
+    .timer-app .btns button.stop:active {
+      background-color: #fd9aa2;
+    }
+    .timer-app .btns button.reset {
+      background-color: #fe0;
+      color: #111;
+    }
+    .timer-app .btns button.reset:hover {
+      background-color: #dacb00;
+    }
+    .timer-app .btns button.reset:active {
+      background-color: #fdf79a;
+    }
+  </style>
+  <script>
+    window.onload = () => {
+      // Header Items
+
+      let lis = document.querySelectorAll("header ul li");
+
+      lis.forEach((li) => {
+        li.addEventListener("click", () => {
+          lis.forEach((li) => li.classList.remove("active"));
+          li.classList.add("active");
+        });
+      });
+
+      let start = document.querySelector(".start");
+      let stop = document.querySelector(".stop");
+      let reset = document.querySelector(".reset");
+
+      let hour = document.querySelector(".hour");
+      let minutes = document.querySelector(".minutes");
+      let seconds = document.querySelector(".seconds");
+      let miliSeconds = document.querySelector(".miliSeconds");
+
+      let timerInterval;
+
+      start.onclick = () => {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+          let hr = Number(hour.textContent);
+          let min = Number(minutes.textContent);
+          let sec = Number(seconds.textContent);
+          let milsec = Number(miliSeconds.textContent);
+
+          milsec++
+          if (milsec >= 100) {
+            milsec = 0;
+            sec++;
+          }
+          if (sec >= 60) {
+            sec = 0;
+            min++;
+          }
+          if (min >= 60) {
+            min = 0;
+            hr++;
+          }
+          hour.textContent = String(hr).padStart(2, "0");
+          minutes.textContent = String(min).padStart(2, "0");
+          seconds.textContent = String(sec).padStart(2, "0");
+          miliSeconds.textContent = String(milsec).padStart(2, "0");
+        }, 10);
+      };
+
+      stop.onclick = () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      };
+      reset.onclick = () => {
+        clearInterval(timerInterval);
+        hour.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+        miliSeconds.textContent = "00";
+        timerInterval = null;
+      };
+    };
+  </script>
+  <title>Document</title>
+  <header>
+    <a href="#">Youssef</a>
+    <ul>
+      <li class="active">Timeer</li>
+      <li>Hour</li>
+      <li>Minutes</li>
+      <li>Seconds</li>
+    </ul>
+  </header>
+  <div class="timer-app">
+    <h1>Stop <span>Watch</span></h1>
+    <div class="time">
+      <span class="hour">00</span> : <span class="minutes">00</span> :
+      <span class="seconds">00</span> :
+      <span class="miliSeconds">00</span>
+    </div>
+    <div class="btns">
+      <button class="start">Start</button> <button class="stop">Stop</button>
+      <button class="reset">Reset</button>
+    </div>
+  </div>
+</html>
